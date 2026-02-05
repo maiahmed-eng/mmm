@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى عموري ❤️</title>
+    <style>
+        :root {
+            --green: #004d40;
+            --red: #d32f2f;
+            --gold: #ffd700;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* شاشة الباسورد */
+        #password-screen {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            direction: ltr;
+        }
+        .btn-start {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #002b24 0%, #004d40 100%);
+            text-align: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .heartbeat {
+            font-size: 80px;
+            color: var(--red);
+            cursor: pointer;
+            animation: beat 1s infinite;
+            margin-top: 50px;
+            user-select: none;
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        #poem {
+            font-size: 1.5rem;
+            color: #ffcccc;
+            margin: 40px auto;
+            max-width: 600px;
+            line-height: 2;
+            min-height: 120px;
+            white-space: pre-line;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        .msg-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .msg-btn:hover { background: var(--red); }
+
+        #game-area {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #no-btn {
+            position: absolute;
+            transition: 0.1s;
+            padding: 10px 30px;
+            background: #444;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #yes-btn {
+            padding: 10px 40px;
+            background: var(--red);
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        footer { margin-top: 50px; font-size: 0.9rem; color: var(--gold); padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen">
+        <h2 style="color: var(--gold);">🔒 أدخل تاريخنا السري </h2>
+        <input type="text" id="passInput" placeholder="28-11-2008">
+        <button class="btn-start" onclick="checkPass()">افتح قلبي</button>
+    </div>
+
+    <div id="main-content">
+        <div class="heartbeat" onclick="startMagic()">❤️</div>
+        <p id="hint">المس قلبي يا عموري..</p>
+
+        <div id="poem"></div>
+
+        <div class="messages-grid">
+            <button class="msg-btn" onclick="openGame()">سؤال مهم جداً..</button>
+            <button class="msg-btn" onclick="alert('حارب الدنيا كلها عشان نكون مع بعض يا موري 🥺❤️')">رسالة المقاتل</button>
+            <button class="msg-btn" onclick="alert('بغير عليك من كل حد وأي حد يا عموري 😡❤️')">رسالة الغيرة</button>
+            <button class="msg-btn" onclick="alert('بدعيلك تحقق كل اللي بنحلم بيه يا روح ميوش 🤲✨')">دعوة من القلب</button>
+        </div>
+
+        <footer>Made with ❤️ by Mayoush for Omar</footer>
+    </div>
+
+    <div id="game-area">
+        <h2 style="margin-bottom: 80px; padding: 0 20px;">هل هتفضل معايا يا عمر حتى لو تعبتك معايا؟ 🥺</h2>
+        <div style="position: relative; width: 100%; height: 300px;">
+            <button id="yes-btn" onclick="celebrate()">أيوة طبعاً!</button>
+            <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">لأ</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            // الباسورد هو 28-11-2008
+            if(pass === '28-11-2008') {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                alert('التاريخ غلط يا موري.. ركز في ذكرياتنا 😂');
+            }
+        }
+
+        function startMagic() {
+            document.getElementById('hint').style.display = 'none';
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("الصوت محتاج تفاعل"));
+            
+            const text = "لو مال قلبي عن هواك نزعتهُ..\nوشريتُ قلباً في هواك يذوبُ..\nلكن لي قلباً تملكه الهوى..\nمَن قال إني عن هواك أتوبُ";
+            let i = 0;
+            const poemDiv = document.getElementById('poem');
+            poemDiv.innerHTML = "";
+            
+            function typeWriter() {
+                if (i < text.length) {
+                    poemDiv.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            typeWriter();
+        }
+
+        function openGame() {
+            document.getElementById('game-area').style.display = 'flex';
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            alert('كنت عارفة إنك هتقول أيوة! بحبك يا موري ❤️❤️❤️');
+            document.getElementById('game-area').style.display = 'none';
+            for(let i=0; i<60; i++) { createHeart(); }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+            heart.style.transition = '4s linear';
+            heart.style.zIndex = '3000';
+            heart.style.pointerEvents = 'none';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.style.top = '-10vh'; heart.style.opacity = '0'; }, 100);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
